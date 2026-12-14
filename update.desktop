@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=LaraMart Guncelle
+Comment=LaraMart uygulamasini guvenle gunceller
+Exec=sh -c 'cd "$(dirname "$1")" && ./scripts/launch-linux.sh update.sh' _ %k
+Terminal=false
+Categories=Development;

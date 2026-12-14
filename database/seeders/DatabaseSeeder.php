@@ -13,6 +13,7 @@ use App\Models\Product;
 use App\Models\ProductVariant;
 use App\Models\Review;
 use App\Models\Seller;
+use App\Models\SellerPayout;
 use App\Models\SubOrder;
 use App\Models\User;
 use Illuminate\Database\Seeder;
@@ -354,6 +355,23 @@ class DatabaseSeeder extends Seeder
             'sort' => 3,
             'is_active' => true,
         ]);
+
+        // Önceki aya ait örnek satıcı hakediş kayıtları (Hafta 8 satıcı dashboard)
+        $previousPeriod = now()->subMonth()->format('Y-m');
+        foreach (Seller::query()->orderBy('id')->get() as $idx => $seller) {
+            $gross = 12500.00 + ($idx * 3200.00);
+            $rate = $idx === 0 ? 8.00 : ($idx === 1 ? 15.00 : 12.00);
+            $commission = round($gross * ($rate / 100), 2);
+
+            SellerPayout::create([
+                'seller_id' => $seller->id,
+                'period' => $previousPeriod,
+                'gross' => $gross,
+                'commission' => $commission,
+                'net' => round($gross - $commission, 2),
+                'paid_at' => now()->subMonth()->endOfMonth(),
+            ]);
+        }
     }
 
     /**

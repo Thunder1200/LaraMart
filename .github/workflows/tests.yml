@@ -10,16 +10,19 @@ on:
       - develop
       - main
 
+permissions:
+  contents: read
+
 jobs:
   ci:
     runs-on: ubuntu-latest
 
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
 
       - name: Setup PHP
-        uses: shivammathur/setup-php@v2
+        uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # v2
         with:
           php-version: '8.3'
           extensions: pdo_sqlite, sqlite3, gd, mbstring, intl
@@ -27,7 +30,7 @@ jobs:
           coverage: none
 
       - name: Setup Node
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: '22'
           cache: 'npm'
@@ -50,5 +53,45 @@ jobs:
       - name: Build Assets
         run: npm run build
 
-      - name: Run Tests
+      - name: Run Pest Test Suite
         run: php artisan test
+
+      - name: Verify Cross-Platform Installer Dry-Run & Doctor (Linux)
+        run: |
+          bash ./scripts/install.sh --dry-run --yes --plain
+          bash ./scripts/doctor.sh --plain
+
+  cross-platform-scripts:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+
+      - name: Verify Windows PowerShell Scripts Syntax & Dry-Run
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $files = Get-ChildItem -Path "scripts" -Recurse -Filter "*.ps1"
+          foreach ($f in $files) {
+            $errors = $null
+            [System.Management.Automation.Language.Parser]::ParseFile($f.FullName, [ref]$null, [ref]$errors) | Out-Null
+            if ($errors -and $errors.Count -gt 0) {
+              Write-Error "Syntax error in $($f.FullName): $($errors[0].Message)"
+              exit 1
+            }
+          }
+          powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\uninstall.ps1 -DryRun -Plain
+
+      - name: Verify Unix Shell Scripts Syntax & Dry-Run
+        if: runner.os != 'Windows'
+        shell: bash
+        run: |
+          for f in scripts/*.sh scripts/lib/*.sh scripts/lang/*.sh *.command; do
+            bash -n "$f"
+          done
+          bash ./scripts/uninstall.sh --dry-run --plain

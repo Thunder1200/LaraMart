@@ -1,8 +1,15 @@
 <?php
 
+use App\Http\Controllers\Admin\BannerController as AdminBannerController;
+use App\Http\Controllers\Admin\BrandController as AdminBrandController;
 use App\Http\Controllers\Admin\CategoryController as AdminCategoryController;
+use App\Http\Controllers\Admin\CouponController as AdminCouponController;
 use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
+use App\Http\Controllers\Admin\OrderController as AdminOrderController;
+use App\Http\Controllers\Admin\ProductController as AdminProductController;
 use App\Http\Controllers\Admin\ReviewController as AdminReviewController;
+use App\Http\Controllers\Admin\SellerController as AdminSellerController;
+use App\Http\Controllers\Admin\UserController as AdminUserController;
 use App\Http\Controllers\Customer\AccountController;
 use App\Http\Controllers\Customer\AddressController;
 use App\Http\Controllers\Customer\FavoriteController;
@@ -105,10 +112,37 @@ Route::prefix('admin')
     ->middleware(['auth', 'verified', 'role:admin'])
     ->group(function () {
         Route::get('/', AdminDashboardController::class)->name('dashboard');
+        Route::get('kullanicilar', [AdminUserController::class, 'index'])->name('users.index');
+
+        Route::get('saticilar', [AdminSellerController::class, 'index'])->name('sellers.index');
+        Route::patch('saticilar/{seller}/karar', [AdminSellerController::class, 'decide'])->name('sellers.decide');
+        Route::patch('saticilar/{seller}/komisyon', [AdminSellerController::class, 'updateCommission'])->name('sellers.commission');
+        Route::post('saticilar/{seller}/hakedis', [AdminSellerController::class, 'recordMonthlyPayout'])->name('sellers.payout');
+
         Route::resource('kategoriler', AdminCategoryController::class)
             ->parameters(['kategoriler' => 'category'])
             ->names('categories')
             ->except(['show']);
+
+        Route::get('markalar', [AdminBrandController::class, 'index'])->name('brands.index');
+        Route::post('markalar', [AdminBrandController::class, 'store'])->name('brands.store');
+        Route::delete('markalar/{brand}', [AdminBrandController::class, 'destroy'])->name('brands.destroy');
+
+        Route::get('urunler', [AdminProductController::class, 'index'])->name('products.index');
+        Route::patch('urunler/{product}/durum', [AdminProductController::class, 'toggleStatus'])->name('products.toggle-status');
+
+        Route::get('siparisler', [AdminOrderController::class, 'index'])->name('orders.index');
+        Route::get('siparisler/disa-aktar', [AdminOrderController::class, 'exportCsv'])->name('orders.export');
+
+        Route::get('kuponlar', [AdminCouponController::class, 'index'])->name('coupons.index');
+        Route::post('kuponlar', [AdminCouponController::class, 'store'])->name('coupons.store');
+        Route::delete('kuponlar/{coupon}', [AdminCouponController::class, 'destroy'])->name('coupons.destroy');
+
+        Route::get('bannerlar', [AdminBannerController::class, 'index'])->name('banners.index');
+        Route::post('bannerlar', [AdminBannerController::class, 'store'])->name('banners.store');
+        Route::patch('bannerlar/{banner}/durum', [AdminBannerController::class, 'toggle'])->name('banners.toggle');
+        Route::delete('bannerlar/{banner}', [AdminBannerController::class, 'destroy'])->name('banners.destroy');
+
         Route::get('yorumlar', [AdminReviewController::class, 'index'])->name('reviews.index');
         Route::patch('yorumlar/{review}/onayla', [AdminReviewController::class, 'approve'])->name('reviews.approve');
         Route::delete('yorumlar/{review}', [AdminReviewController::class, 'destroy'])->name('reviews.destroy');

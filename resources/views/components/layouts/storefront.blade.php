@@ -233,6 +233,8 @@
                                 @endif
                                 @if (auth()->user()->hasRole('admin'))
                                     <a href="{{ route('admin.dashboard') }}" class="block px-4 py-2 text-sm text-indigo-700 font-medium hover:bg-indigo-50">Admin Paneli (/admin)</a>
+                                    <a href="{{ route('admin.sellers.index') }}" class="block px-4 py-2 text-sm text-indigo-700 hover:bg-indigo-50">Satıcı Onayları</a>
+                                    <a href="{{ route('admin.orders.index') }}" class="block px-4 py-2 text-sm text-indigo-700 hover:bg-indigo-50">Siparişler &amp; CSV</a>
                                     <a href="{{ route('admin.categories.index') }}" class="block px-4 py-2 text-sm text-indigo-700 hover:bg-indigo-50">Kategori Yönetimi</a>
                                     <a href="{{ route('admin.reviews.index') }}" class="block px-4 py-2 text-sm text-indigo-700 hover:bg-indigo-50">Yorum Moderasyonu</a>
                                 @endif

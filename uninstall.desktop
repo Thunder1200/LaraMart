@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=LaraMart Kaldir
+Comment=LaraMart kurulum dosyalarini iz birakmadan kaldirir
+Exec=sh -c 'cd "$(dirname "$1")" && ./scripts/launch-linux.sh uninstall.sh' _ %k
+Terminal=false
+Categories=Development;

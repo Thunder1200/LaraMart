@@ -1,0 +1,10 @@
+# LaraMart — Turkce Script Metinleri (UTF-8)
+MSG_APP_NAME="LaraMart"
+MSG_YES_NO_PROMPT="Devam etmek istiyor musunuz? [E/h]: "
+MSG_CANCELLED="Islem kullanici tarafindan iptal edildi."
+MSG_DRY_RUN_BANNER="ONIZLEME (DRY-RUN) MODU: Hicbir dosya veya ayar degistirilmeyecek."
+MSG_DONE_PRESS_KEY="Cikmak icin Enter tusuna basin..."
+MSG_ALREADY_RUNNING="Baska bir LaraMart yonetim islemi su anda calisiyor."
+MSG_LOCK_REASON="Ayni anda iki kurulum veya guncelleme calismamasi icin kilit aktif."
+MSG_LOCK_FIX="Diger pencerenin kapanmasini bekleyin veya eminseniz .laramart.lock dosyasini silin."
+MSG_PRIVACY_NOTE="Kisisel bilgiler log dosyasinda otomatik olarak gizlenir (logs/last-run.log)."

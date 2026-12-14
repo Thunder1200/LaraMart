@@ -6,6 +6,14 @@
 /storage/*.key
 /storage/debugbar
 /storage/pail
+/logs/*.log
+/logs/*.old
+/backups/
+/.install-manifest.json
+/.laramart.lock
+/user-data/*
+!/user-data/.gitkeep
+!/logs/.gitkeep
 /vendor
 .DS_Store
 .env

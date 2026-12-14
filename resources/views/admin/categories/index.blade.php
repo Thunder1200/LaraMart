@@ -2,14 +2,15 @@
     <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-6">
         <div class="flex flex-wrap items-center justify-between gap-4">
             <div>
-                <a href="{{ route('admin.dashboard') }}" class="text-xs font-semibold text-indigo-600 hover:text-indigo-800">← Admin Paneline Dön</a>
-                <h1 class="mt-1 text-2xl font-bold text-slate-900">Kategori Yönetimi</h1>
+                <h1 class="text-2xl font-extrabold text-slate-900">Kategori Yönetimi</h1>
                 <p class="text-sm text-slate-600">Ana ve alt kategorileri, URL slug değerlerini, komisyon oranlarını ve sıralamayı yönetin.</p>
             </div>
             <a href="{{ route('admin.categories.create') }}" class="rounded-lg bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-indigo-700 transition">
                 + Yeni Kategori Ekle
             </a>
         </div>
+
+        <x-admin.nav />
 
         @if (session('status'))
             <div class="rounded-lg border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm font-medium text-emerald-800">

@@ -1,0 +1,23 @@
+{
+  "app": "LaraMart",
+  "version": "0.8.0",
+  "released_at": "2026-12-14",
+  "runtime": {
+    "php": ">=8.3.0 <8.5.0",
+    "node": ">=20.0.0 <23.0.0",
+    "composer": ">=2.7.0 <3.0.0"
+  },
+  "packages": {
+    "laravel/framework": "^13.0",
+    "livewire/livewire": "^4.0",
+    "livewire/flux": "^2.0",
+    "livewire/volt": "^1.7",
+    "spatie/laravel-permission": "^7.0",
+    "spatie/laravel-medialibrary": "^11.0",
+    "pestphp/pest": "^4.0",
+    "laravel/pint": "^1.20",
+    "larastan/larastan": "^3.0",
+    "tailwindcss": "^4.0",
+    "vite": "^6.0"
+  }
+}

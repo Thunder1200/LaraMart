@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=LaraMart Kurulum
+Comment=LaraMart kurulum sihirbazini baslatir
+Exec=sh -c 'cd "$(dirname "$1")" && ./scripts/launch-linux.sh install.sh' _ %k
+Terminal=false
+Categories=Development;

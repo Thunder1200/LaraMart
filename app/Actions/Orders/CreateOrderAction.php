@@ -5,7 +5,6 @@ namespace App\Actions\Orders;
 use App\Mail\OrderConfirmationMail;
 use App\Models\Address;
 use App\Models\Cart;
-use App\Models\CartItem;
 use App\Models\Coupon;
 use App\Models\Order;
 use App\Models\Payment;
@@ -13,6 +12,7 @@ use App\Models\ProductVariant;
 use App\Models\SubOrder;
 use App\Models\User;
 use App\Services\CartCalculator;
+use App\Services\CommissionCalculator;
 use DomainException;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
@@ -21,7 +21,10 @@ use Illuminate\Support\Str;
 
 class CreateOrderAction
 {
-    public function __construct(private readonly CartCalculator $calculator) {}
+    public function __construct(
+        private readonly CartCalculator $calculator,
+        private readonly CommissionCalculator $commissionCalculator,
+    ) {}
 
     /**
      * Ödeme onaylandığında tek bir DB transaction içinde:
@@ -145,15 +148,7 @@ class CreateOrderAction
 
                 // Satıcı başına 1 alt sipariş (sub_orders) + order_items (ürün adı ve fiyat kopya)
                 foreach ($summary['groups'] as $group) {
-                    $commissionTotal = 0.00;
-
-                    /** @var CartItem $groupItem */
-                    foreach ($group['items'] as $groupItem) {
-                        $product = $groupItem->variant->product;
-                        $rate = (float) ($product->seller->commission_rate ?? $product->category->commission_rate ?? 10.00);
-                        $lineTotal = $groupItem->variant->effectivePrice() * $groupItem->quantity;
-                        $commissionTotal += $lineTotal * ($rate / 100);
-                    }
+                    $commissionSummary = $this->commissionCalculator->calculateForCartItems($group['items']);
 
                     $subOrder = SubOrder::create([
                         'order_id' => $order->id,
@@ -161,7 +156,7 @@ class CreateOrderAction
                         'status' => 'pending_approval',
                         'subtotal' => $group['subtotal'],
                         'shipping_amount' => $group['shipping'],
-                        'commission_amount' => round($commissionTotal, 2),
+                        'commission_amount' => $commissionSummary['commission'],
                     ]);
 
                     foreach ($group['items'] as $groupItem) {

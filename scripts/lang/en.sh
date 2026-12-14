@@ -1,0 +1,10 @@
+# LaraMart — English Script Strings (UTF-8)
+MSG_APP_NAME="LaraMart"
+MSG_YES_NO_PROMPT="Do you want to continue? [y/N]: "
+MSG_CANCELLED="Operation cancelled by user."
+MSG_DRY_RUN_BANNER="DRY-RUN MODE: No files or settings will be modified."
+MSG_DONE_PRESS_KEY="Press Enter to exit..."
+MSG_ALREADY_RUNNING="Another LaraMart management task is currently running."
+MSG_LOCK_REASON="A lock prevents two installers or updaters from running simultaneously."
+MSG_LOCK_FIX="Wait for the other window to finish or remove .laramart.lock if stale."
+MSG_PRIVACY_NOTE="Personal data is automatically masked in logs/last-run.log."

@@ -17,10 +17,11 @@ jobs:
   quality:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - name: Checkout
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
 
       - name: Setup PHP
-        uses: shivammathur/setup-php@v2
+        uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # v2
         with:
           php-version: '8.3'
           extensions: pdo_sqlite, sqlite3, gd, mbstring, intl
@@ -34,3 +35,19 @@ jobs:
 
       - name: Run Larastan
         run: ./vendor/bin/phpstan analyse --memory-limit=512M
+
+      - name: Validate Shell Scripts (bash -n & ShellCheck)
+        run: |
+          for f in scripts/*.sh scripts/lib/*.sh scripts/lang/*.sh *.command; do
+            bash -n "$f"
+          done
+          if command -v shellcheck >/dev/null 2>&1; then
+            shellcheck -x -S warning scripts/*.sh scripts/lib/common.sh *.command
+          fi
+
+      - name: Secret Hygiene Check
+        run: |
+          if git ls-files --error-unmatch .env >/dev/null 2>&1; then
+            echo ".env must never be tracked in git!" >&2
+            exit 1
+          fi
