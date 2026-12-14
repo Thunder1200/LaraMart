@@ -38,11 +38,11 @@ jobs:
 
       - name: Validate Shell Scripts (bash -n & ShellCheck)
         run: |
-          for f in scripts/*.sh scripts/lib/*.sh scripts/lang/*.sh *.command; do
+          for f in scripts/linux/*.sh scripts/macos/*.command scripts/shared/*.sh scripts/shared/lang/*.sh scripts/shared/unix/*.sh; do
             bash -n "$f"
           done
           if command -v shellcheck >/dev/null 2>&1; then
-            shellcheck -x -S warning scripts/*.sh scripts/lib/common.sh *.command
+            shellcheck -x -S warning scripts/linux/*.sh scripts/macos/*.command scripts/shared/common.sh scripts/shared/unix/*.sh
           fi
 
       - name: Secret Hygiene Check

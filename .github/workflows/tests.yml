@@ -58,8 +58,8 @@ jobs:
 
       - name: Verify Cross-Platform Installer Dry-Run & Doctor (Linux)
         run: |
-          bash ./scripts/install.sh --dry-run --yes --plain
-          bash ./scripts/doctor.sh --plain
+          bash ./scripts/shared/unix/install.sh --dry-run --yes --plain
+          bash ./scripts/shared/unix/doctor.sh --plain
 
   cross-platform-scripts:
     runs-on: ${{ matrix.os }}
@@ -85,13 +85,13 @@ jobs:
               exit 1
             }
           }
-          powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\uninstall.ps1 -DryRun -Plain
+          powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\windows\uninstall.ps1 -DryRun -Plain
 
       - name: Verify Unix Shell Scripts Syntax & Dry-Run
         if: runner.os != 'Windows'
         shell: bash
         run: |
-          for f in scripts/*.sh scripts/lib/*.sh scripts/lang/*.sh *.command; do
+          for f in scripts/linux/*.sh scripts/macos/*.command scripts/shared/*.sh scripts/shared/lang/*.sh scripts/shared/unix/*.sh; do
             bash -n "$f"
           done
-          bash ./scripts/uninstall.sh --dry-run --plain
+          bash ./scripts/shared/unix/uninstall.sh --dry-run --plain

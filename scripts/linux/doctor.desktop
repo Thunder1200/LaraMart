@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=LaraMart Saglik Kontrolu (Doctor)
+Comment=Sistem ve kurulum sagligini tek tikla kontrol eder
+Exec=sh -c 'cd "$(dirname "$1")/../.." && ./scripts/linux/launch-terminal.sh doctor.sh' _ %k
+Terminal=false
+Categories=Development;

@@ -1,7 +1,0 @@
-[Desktop Entry]
-Type=Application
-Name=LaraMart Baslat
-Comment=LaraMart yerel sunucusunu baslatir
-Exec=sh -c 'cd "$(dirname "$1")" && ./scripts/launch-linux.sh start.sh' _ %k
-Terminal=false
-Categories=Development;

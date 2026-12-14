@@ -8,7 +8,7 @@ Bu proje [Semantic Versioning](https://semver.org/) (`X.Y.Z`) sürüm standardı
 - **Analitik & Raporlar:** Admin toplam ödenmiş ciro (DB ile birebir tutarlı), günlük ciro, en çok satan 10 ürün ve son 30 günün satış grafiği.
 - **Komisyon Hesaplama Servisi:** `CommissionCalculator` (kategori bazlı oran, satıcı özel oranı, üst kategori/varsayılan oran ve 4 birim testi).
 - **Satıcı Kazanç Paneli:** Brüt ciro, komisyon kesintisi, net kazanç ve aylık hakediş listesi (`seller_payouts`).
-- **Altın Kurallar Cross-Platform Altyapısı:** Windows (`.bat`/PowerShell), macOS (`.command`) ve Linux (`.desktop`/Bash 3.2+) için çift tıklamalı `install`, `start`, `update`, `uninstall`, `doctor` araçları; gizlilik korumalı `logs/last-run.log`, `.install-manifest.json`, SHA sabitli çoklu işletim sistemi CI/CD ve çift katmanlı dokümantasyon (`docs/basit-kilavuz.md`, `docs/teknik-kilavuz.md`, `docs/sss.md`).
+- **Altın Kurallar Cross-Platform Altyapısı:** `scripts/` altında işletim sistemine göre ayrılmış (`windows/`, `linux/`, `macos/`, `shared/`) çift tıklamalı `install`, `start`, `update`, `uninstall`, `doctor` araçları; gizlilik korumalı `logs/last-run.log`, `.install-manifest.json`, SHA sabitli çoklu işletim sistemi CI/CD ve çift katmanlı dokümantasyon (`docs/kilavuzlar/`).
 - **İnsanca Hata Sayfaları:** `E403` ve `E404` ekranları.
 
 ## [0.7.0] — 2026-11-28 (Hafta 7)
