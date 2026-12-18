@@ -73,7 +73,7 @@ try {
 
             $isProjectProcess = $cmd.IndexOf($script:ProjectRoot, [System.StringComparison]::OrdinalIgnoreCase) -ge 0
             $isLaraMartRouter = ($cmd -like '*router-fast.php*') -and ($cmd -like "*127.0.0.1:$Port*" -or $isProjectProcess)
-            $isLaraMartWorker = ($cmd -like '*queue:work*') -and $isProjectProcess
+            $isLaraMartWorker = ($cmd -like '*queue:work*') -and ($isProjectProcess -or ($cmd -like '*opcache.revalidate_freq=2*artisan*queue:work*'))
 
             if ($isLaraMartRouter) {
                 if (Stop-LaraMartPhpProcess -ProcessId $procId -Label 'Web sunucusu') {

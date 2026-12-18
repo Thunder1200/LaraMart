@@ -8,6 +8,8 @@ param(
 . (Join-Path $PSScriptRoot '..\shared\common.ps1')
 if ($Plain) { $script:NoColor = $true }
 
+$script:ServerStateFile = Join-Path $script:ProjectRoot '.laramart-server.json'
+
 Initialize-SafeLog
 Write-SectionHeader "LaraMart Sunucu Baslatiliyor — v$($script:AppVersion)"
 
@@ -28,6 +30,10 @@ $phpFastArgs = @(
     '-d', 'opcache.revalidate_freq=2'
 )
 
+$artisanPath = Join-Path $script:ProjectRoot 'artisan'
+$publicPath = Join-Path $script:ProjectRoot 'public'
+$routerPath = Join-Path $script:ProjectRoot 'public\router-fast.php'
+
 Push-Location $script:ProjectRoot
 try {
     if (-not (Test-Path 'public\build\manifest.json')) {
@@ -38,11 +44,11 @@ try {
     Write-Info 'Laravel onbellekleri hazirlaniyor...'
     & php artisan optimize | Out-Null
 
-    $worker = Start-Process -FilePath 'php' -ArgumentList ($phpFastArgs + @('artisan', 'queue:work', '--sleep=3', '--tries=1')) -WorkingDirectory $script:ProjectRoot -WindowStyle Hidden -PassThru
+    $worker = Start-Process -FilePath 'php' -ArgumentList ($phpFastArgs + @($artisanPath, 'queue:work', '--sleep=3', '--tries=1')) -WorkingDirectory $script:ProjectRoot -WindowStyle Hidden -PassThru
 
     Write-Ok "Site adresi : http://127.0.0.1:$Port"
     Write-Ok 'Performans  : Zend OPcache + WebP + Gzip + Cache-Control + SQLite WAL'
-    Write-Info 'Kapatmak icin bu pencereyi kapatin veya Ctrl+C yapin.'
+    Write-Info 'Kapatmak icin bu pencereyi kapatin, Ctrl+C yapin veya close-server.bat kullanin.'
     Write-Host ''
 
     if (-not $NoBrowser) {
@@ -50,11 +56,12 @@ try {
     }
 
     try {
-        & php @phpFastArgs -S "127.0.0.1:$Port" -t public 'public\router-fast.php'
+        & php @phpFastArgs -S "127.0.0.1:$Port" -t $publicPath $routerPath
     } finally {
         if ($worker -and -not $worker.HasExited) {
             Stop-Process -Id $worker.Id -Force -ErrorAction SilentlyContinue
         }
+        Remove-Item -Path $script:ServerStateFile -Force -ErrorAction SilentlyContinue
         Write-Info 'Sunucu ve arka plan kuyruk sureci temiz sekilde kapatildi.'
     }
 } finally {
