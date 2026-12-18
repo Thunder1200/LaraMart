@@ -11,6 +11,7 @@
 /backups/
 /.install-manifest.json
 /.laramart.lock
+/.laramart-server.json
 /user-data/*
 !/user-data/.gitkeep
 !/logs/.gitkeep
